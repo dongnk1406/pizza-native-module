@@ -75,3 +75,26 @@ Read our [Upgrade Guide](https://ignitecookbook.com/docs/recipes/UpdatingIgnite)
 💬 Join us on [Slack](https://join.slack.com/t/infiniteredcommunity/shared_invite/zt-1f137np4h-zPTq_CbaRFUOR_glUFs2UA) to discuss.
 
 📰 Make our Editor-in-chief happy by [reading the React Native Newsletter](https://reactnativenewsletter.com/).
+
+## Build native module
+
+<https://callstack.github.io/react-native-builder-bob/create>
+
+## Turbo module
+
+<https://www.youtube.com/watch?v=k2O62KdKrSQ&t=1049s>
+
+Tips: run ```xed .``` in ios folder to open Xcode
+Tips: run ```open -a "Android Studio"``` in ios folder to open Android Studio
+
+Use a bridging header when you want to call Objective-C code from Swift
+
+- define all the export method in spec file
+
+- run ```pod install``` again
+
+## Nitro module
+
+<https://www.youtube.com/watch?v=528SxTGnIlc>
+
+- cd ```modules/nitro-library``` and run ```npx nitrogen```

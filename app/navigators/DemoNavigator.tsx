@@ -35,7 +35,6 @@ export function DemoNavigator() {
       <Tab.Navigator
         screenOptions={{
           headerShown: false,
-          tabBarHideOnKeyboard: true,
           tabBarStyle: themed([$tabBar, { height: bottom + 70 }]),
           tabBarActiveTintColor: colors.text,
           tabBarInactiveTintColor: colors.text,

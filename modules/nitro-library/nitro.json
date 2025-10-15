@@ -1,0 +1,17 @@
+{
+  "cxxNamespace": ["nitrolibrary"],
+  "ios": {
+    "iosModuleName": "NitroLibrary"
+  },
+  "android": {
+    "androidNamespace": ["nitrolibrary"],
+    "androidCxxLibName": "nitrolibrary"
+  },
+  "autolinking": {
+    "NitroLibrary": {
+      "swift": "NitroLibrary",
+      "kotlin": "NitroLibrary"
+    }
+  },
+  "ignorePaths": ["node_modules"]
+}
