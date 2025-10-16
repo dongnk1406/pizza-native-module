@@ -120,4 +120,66 @@ open class HybridNitroLibrarySpec_cxx {
       return bridge.create_Result_double_(__exceptionPtr)
     }
   }
+  
+  @inline(__always)
+  public final func getPermissionStatus() -> bridge.Result_std__string_ {
+    do {
+      let __result = try self.__implementation.getPermissionStatus()
+      let __resultCpp = std.string(__result)
+      return bridge.create_Result_std__string_(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__string_(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func requestPermission() -> bridge.Result_std__shared_ptr_Promise_std__string___ {
+    do {
+      let __result = try self.__implementation.requestPermission()
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_std__string__ in
+        let __promise = bridge.create_std__shared_ptr_Promise_std__string__()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_std__string__(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve(std.string(__result)) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_std__string___(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_std__string___(__exceptionPtr)
+    }
+  }
+  
+  @inline(__always)
+  public final func pickImage(props: PickImageProps) -> bridge.Result_std__shared_ptr_Promise_std__optional_std__vector_std__string_____ {
+    do {
+      let __result = try self.__implementation.pickImage(props: props)
+      let __resultCpp = { () -> bridge.std__shared_ptr_Promise_std__optional_std__vector_std__string____ in
+        let __promise = bridge.create_std__shared_ptr_Promise_std__optional_std__vector_std__string____()
+        let __promiseHolder = bridge.wrap_std__shared_ptr_Promise_std__optional_std__vector_std__string____(__promise)
+        __result
+          .then({ __result in __promiseHolder.resolve({ () -> bridge.std__optional_std__vector_std__string__ in
+              if let __unwrappedValue = __result {
+                return bridge.create_std__optional_std__vector_std__string__({ () -> bridge.std__vector_std__string_ in
+                  var __vector = bridge.create_std__vector_std__string_(__unwrappedValue.count)
+                  for __item in __unwrappedValue {
+                    __vector.push_back(std.string(__item))
+                  }
+                  return __vector
+                }())
+              } else {
+                return .init()
+              }
+            }()) })
+          .catch({ __error in __promiseHolder.reject(__error.toCpp()) })
+        return __promise
+      }()
+      return bridge.create_Result_std__shared_ptr_Promise_std__optional_std__vector_std__string_____(__resultCpp)
+    } catch (let __error) {
+      let __exceptionPtr = __error.toCpp()
+      return bridge.create_Result_std__shared_ptr_Promise_std__optional_std__vector_std__string_____(__exceptionPtr)
+    }
+  }
 }

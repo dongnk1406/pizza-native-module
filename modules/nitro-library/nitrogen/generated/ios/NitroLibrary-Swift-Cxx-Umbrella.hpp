@@ -10,12 +10,19 @@
 // Forward declarations of C++ defined types
 // Forward declaration of `HybridNitroLibrarySpec` to properly resolve imports.
 namespace margelo::nitro::nitrolibrary { class HybridNitroLibrarySpec; }
+// Forward declaration of `PickImageProps` to properly resolve imports.
+namespace margelo::nitro::nitrolibrary { struct PickImageProps; }
 
 // Include C++ defined types
 #include "HybridNitroLibrarySpec.hpp"
+#include "PickImageProps.hpp"
+#include <NitroModules/Promise.hpp>
 #include <NitroModules/Result.hpp>
 #include <exception>
 #include <memory>
+#include <optional>
+#include <string>
+#include <vector>
 
 // C++ helpers for Swift
 #include "NitroLibrary-Swift-Cxx-Bridge.hpp"

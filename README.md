@@ -90,11 +90,12 @@ Tips: run ```open -a "Android Studio"``` in ios folder to open Android Studio
 Use a bridging header when you want to call Objective-C code from Swift
 
 - define all the export method in spec file
-
 - run ```pod install``` again
 
 ## Nitro module
 
 <https://www.youtube.com/watch?v=528SxTGnIlc>
 
-- cd ```modules/nitro-library``` and run ```npx nitrogen```
+- cd ```modules/nitro-library```
+- run ```npx nitrogen```
+- run ```pod install``` again at root

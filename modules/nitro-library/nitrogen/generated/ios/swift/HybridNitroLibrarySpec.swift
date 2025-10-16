@@ -15,6 +15,9 @@ public protocol HybridNitroLibrarySpec_protocol: HybridObject {
 
   // Methods
   func multiply(a: Double, b: Double) throws -> Double
+  func getPermissionStatus() throws -> String
+  func requestPermission() throws -> Promise<String>
+  func pickImage(props: PickImageProps) throws -> Promise<[String]?>
 }
 
 /// See ``HybridNitroLibrarySpec``

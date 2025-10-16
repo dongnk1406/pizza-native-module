@@ -4,4 +4,4 @@ import type { NitroLibrary } from "./NitroLibrary.nitro"
 
 const NitroLibraryHybridObject = NitroModules.createHybridObject<NitroLibrary>("NitroLibrary")
 
-export default NitroLibraryHybridObject
+export { NitroLibraryHybridObject }

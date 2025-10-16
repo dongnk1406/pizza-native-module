@@ -43,10 +43,22 @@ abstract class HybridNitroLibrarySpec: HybridObject() {
   @DoNotStrip
   @Keep
   abstract fun multiply(a: Double, b: Double): Double
+  
+  @DoNotStrip
+  @Keep
+  abstract fun getPermissionStatus(): String
+  
+  @DoNotStrip
+  @Keep
+  abstract fun requestPermission(): Promise<String>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun pickImage(props: PickImageProps): Promise<Array<String>?>
 
   private external fun initHybrid(): HybridData
 
   companion object {
-    private const val TAG = "HybridNitroLibrarySpec"
+    protected const val TAG = "HybridNitroLibrarySpec"
   }
 }

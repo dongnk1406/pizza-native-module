@@ -1,21 +1,22 @@
-import { FC } from "react"
-import { Alert, Platform } from "react-native"
-import NitroLibraryHybridObject from "react-native-nitro-library"
-import TurboLibrary from "react-native-turbo-library"
+import { FC, useState } from "react"
+import { Alert, Platform, Image, StyleSheet, FlatList } from "react-native"
+import { NitroLibraryHybridObject } from "react-native-nitro-library"
+import { TurboLibrary } from "react-native-turbo-library"
 
 import { Button } from "@/components/Button"
 import { Screen } from "@/components/Screen"
 import { DemoTabScreenProps } from "@/navigators/navigationTypes"
-import { $styles } from "@/theme/styles"
 
 const isAndroid = Platform.OS === "android"
 
 export const DemoShowroomScreen: FC<DemoTabScreenProps<"DemoShowroom">> = (_props) => {
+  const [images, setImages] = useState<string[] | null>()
+
   return (
     <Screen
       preset="scroll"
       safeAreaEdges={["top"]}
-      contentContainerStyle={$styles.flex1}
+      contentContainerStyle={styles.container}
       {...(isAndroid ? { KeyboardAvoidingViewProps: { behavior: undefined } } : {})}
     >
       <Button
@@ -62,6 +63,60 @@ export const DemoShowroomScreen: FC<DemoTabScreenProps<"DemoShowroom">> = (_prop
           console.log(NitroLibraryHybridObject.multiply(10, 20))
         }}
       />
+      <Button
+        text="[Nitro module] Get Permission Status"
+        onPress={() => {
+          console.log(NitroLibraryHybridObject.getPermissionStatus())
+        }}
+      />
+      <Button
+        text="[Nitro module] Request Permission"
+        onPress={() => {
+          const status = NitroLibraryHybridObject.getPermissionStatus()
+          if (status === "Authorized") {
+            Alert.alert("Permission already granted")
+          } else {
+            NitroLibraryHybridObject.requestPermission().then((newStatus) => {
+              Alert.alert(`Permission status: ${newStatus}`)
+            })
+          }
+        }}
+      />
+      <Button
+        text="[Nitro module] Pick Image"
+        onPress={() => {
+          NitroLibraryHybridObject.pickImage({ limit: 6 })
+            .then((uri) => {
+              if (uri) {
+                setImages(uri)
+              } else {
+                console.log("Pick Image cancelled")
+              }
+            })
+            .catch((e) => {
+              console.log("Pick Image error", e)
+            })
+        }}
+      />
+      {images && (
+        <FlatList
+          data={images}
+          keyExtractor={(item, index) => item + index}
+          renderItem={({ item }) => <Image source={{ uri: item }} style={styles.image} />}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.imageView}
+        />
+      )}
     </Screen>
   )
 }
+
+const styles = StyleSheet.create({
+  container: { flexGrow: 1 },
+  image: { borderRadius: 4, height: 80, width: 80 },
+  imageView: {
+    gap: 16,
+    padding: 16,
+  },
+})

@@ -54,6 +54,9 @@ namespace margelo::nitro::nitrolibrary {
   public:
     // Methods
     double multiply(double a, double b) override;
+    std::string getPermissionStatus() override;
+    std::shared_ptr<Promise<std::string>> requestPermission() override;
+    std::shared_ptr<Promise<std::optional<std::vector<std::string>>>> pickImage(const PickImageProps& props) override;
 
   private:
     friend HybridBase;

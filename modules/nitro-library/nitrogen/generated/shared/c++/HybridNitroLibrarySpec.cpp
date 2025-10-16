@@ -15,6 +15,9 @@ namespace margelo::nitro::nitrolibrary {
     // load custom methods/properties
     registerHybrids(this, [](Prototype& prototype) {
       prototype.registerHybridMethod("multiply", &HybridNitroLibrarySpec::multiply);
+      prototype.registerHybridMethod("getPermissionStatus", &HybridNitroLibrarySpec::getPermissionStatus);
+      prototype.registerHybridMethod("requestPermission", &HybridNitroLibrarySpec::requestPermission);
+      prototype.registerHybridMethod("pickImage", &HybridNitroLibrarySpec::pickImage);
     });
   }
 

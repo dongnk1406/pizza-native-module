@@ -12,9 +12,14 @@
 // Forward declaration of `HybridNitroLibrarySpec_cxx` to properly resolve imports.
 namespace NitroLibrary { class HybridNitroLibrarySpec_cxx; }
 
+// Forward declaration of `PickImageProps` to properly resolve imports.
+namespace margelo::nitro::nitrolibrary { struct PickImageProps; }
 
-
-
+#include <string>
+#include <NitroModules/Promise.hpp>
+#include <vector>
+#include <optional>
+#include "PickImageProps.hpp"
 
 #include "NitroLibrary-Swift-Cxx-Umbrella.hpp"
 
@@ -59,6 +64,30 @@ namespace margelo::nitro::nitrolibrary {
     // Methods
     inline double multiply(double a, double b) override {
       auto __result = _swiftPart.multiply(std::forward<decltype(a)>(a), std::forward<decltype(b)>(b));
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::string getPermissionStatus() override {
+      auto __result = _swiftPart.getPermissionStatus();
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<std::string>> requestPermission() override {
+      auto __result = _swiftPart.requestPermission();
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
+      auto __value = std::move(__result.value());
+      return __value;
+    }
+    inline std::shared_ptr<Promise<std::optional<std::vector<std::string>>>> pickImage(const PickImageProps& props) override {
+      auto __result = _swiftPart.pickImage(std::forward<decltype(props)>(props));
       if (__result.hasError()) [[unlikely]] {
         std::rethrow_exception(__result.error());
       }

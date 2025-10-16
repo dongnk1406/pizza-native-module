@@ -13,9 +13,14 @@
 #error NitroModules cannot be found! Are you sure you installed NitroModules properly?
 #endif
 
+// Forward declaration of `PickImageProps` to properly resolve imports.
+namespace margelo::nitro::nitrolibrary { struct PickImageProps; }
 
-
-
+#include <string>
+#include <NitroModules/Promise.hpp>
+#include <vector>
+#include <optional>
+#include "PickImageProps.hpp"
 
 namespace margelo::nitro::nitrolibrary {
 
@@ -49,6 +54,9 @@ namespace margelo::nitro::nitrolibrary {
     public:
       // Methods
       virtual double multiply(double a, double b) = 0;
+      virtual std::string getPermissionStatus() = 0;
+      virtual std::shared_ptr<Promise<std::string>> requestPermission() = 0;
+      virtual std::shared_ptr<Promise<std::optional<std::vector<std::string>>>> pickImage(const PickImageProps& props) = 0;
 
     protected:
       // Hybrid Setup
