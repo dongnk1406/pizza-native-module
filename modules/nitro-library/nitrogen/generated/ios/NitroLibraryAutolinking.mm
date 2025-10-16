@@ -11,6 +11,7 @@
 #import <type_traits>
 
 #include "HybridNitroLibrarySpecSwift.hpp"
+#include "HybridCameraNitroViewSpecSwift.hpp"
 
 @interface NitroLibraryAutolinking : NSObject
 @end
@@ -25,6 +26,13 @@
     "NitroLibrary",
     []() -> std::shared_ptr<HybridObject> {
       std::shared_ptr<HybridNitroLibrarySpec> hybridObject = NitroLibrary::NitroLibraryAutolinking::createNitroLibrary();
+      return hybridObject;
+    }
+  );
+  HybridObjectRegistry::registerHybridObjectConstructor(
+    "CameraNitroView",
+    []() -> std::shared_ptr<HybridObject> {
+      std::shared_ptr<HybridCameraNitroViewSpec> hybridObject = NitroLibrary::NitroLibraryAutolinking::createCameraNitroView();
       return hybridObject;
     }
   );

@@ -8,12 +8,15 @@
 #pragma once
 
 // Forward declarations of C++ defined types
+// Forward declaration of `HybridCameraNitroViewSpec` to properly resolve imports.
+namespace margelo::nitro::nitrolibrary { class HybridCameraNitroViewSpec; }
 // Forward declaration of `HybridNitroLibrarySpec` to properly resolve imports.
 namespace margelo::nitro::nitrolibrary { class HybridNitroLibrarySpec; }
 // Forward declaration of `PickImageProps` to properly resolve imports.
 namespace margelo::nitro::nitrolibrary { struct PickImageProps; }
 
 // Include C++ defined types
+#include "HybridCameraNitroViewSpec.hpp"
 #include "HybridNitroLibrarySpec.hpp"
 #include "PickImageProps.hpp"
 #include <NitroModules/Promise.hpp>
@@ -34,6 +37,8 @@ namespace margelo::nitro::nitrolibrary { struct PickImageProps; }
 #include <NitroModules/DateToChronoDate.hpp>
 
 // Forward declarations of Swift defined types
+// Forward declaration of `HybridCameraNitroViewSpec_cxx` to properly resolve imports.
+namespace NitroLibrary { class HybridCameraNitroViewSpec_cxx; }
 // Forward declaration of `HybridNitroLibrarySpec_cxx` to properly resolve imports.
 namespace NitroLibrary { class HybridNitroLibrarySpec_cxx; }
 

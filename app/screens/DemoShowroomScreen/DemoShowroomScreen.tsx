@@ -1,6 +1,6 @@
 import { FC, useState } from "react"
 import { Alert, Platform, Image, StyleSheet, FlatList } from "react-native"
-import { NitroLibraryHybridObject } from "react-native-nitro-library"
+import { NitroLibraryHybridObject, CameraNitroView } from "react-native-nitro-library"
 import { TurboLibrary } from "react-native-turbo-library"
 
 import { Button } from "@/components/Button"
@@ -108,6 +108,8 @@ export const DemoShowroomScreen: FC<DemoTabScreenProps<"DemoShowroom">> = (_prop
           contentContainerStyle={styles.imageView}
         />
       )}
+
+      <CameraNitroView color="#eba7a2" style={styles.nitroView} />
     </Screen>
   )
 }
@@ -118,5 +120,10 @@ const styles = StyleSheet.create({
   imageView: {
     gap: 16,
     padding: 16,
+  },
+  nitroView: {
+    height: 100,
+    marginTop: 20,
+    width: 100,
   },
 })

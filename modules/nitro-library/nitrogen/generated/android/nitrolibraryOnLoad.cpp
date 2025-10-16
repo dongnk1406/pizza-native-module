@@ -15,6 +15,8 @@
 #include <fbjni/fbjni.h>
 #include <NitroModules/HybridObjectRegistry.hpp>
 
+#include "JHybridCameraNitroViewSpec.hpp"
+#include "views/JHybridCameraNitroViewStateUpdater.hpp"
 #include "JHybridNitroLibrarySpec.hpp"
 #include <NitroModules/DefaultConstructableObject.hpp>
 
@@ -27,6 +29,8 @@ int initialize(JavaVM* vm) {
 
   return facebook::jni::initialize(vm, [] {
     // Register native JNI methods
+    margelo::nitro::nitrolibrary::JHybridCameraNitroViewSpec::registerNatives();
+    margelo::nitro::nitrolibrary::views::JHybridCameraNitroViewStateUpdater::registerNatives();
     margelo::nitro::nitrolibrary::JHybridNitroLibrarySpec::registerNatives();
 
     // Register Nitro Hybrid Objects
@@ -34,6 +38,14 @@ int initialize(JavaVM* vm) {
       "NitroLibrary",
       []() -> std::shared_ptr<HybridObject> {
         static DefaultConstructableObject<JHybridNitroLibrarySpec::javaobject> object("com/margelo/nitro/nitrolibrary/NitroLibrary");
+        auto instance = object.create();
+        return instance->cthis()->shared();
+      }
+    );
+    HybridObjectRegistry::registerHybridObjectConstructor(
+      "CameraNitroView",
+      []() -> std::shared_ptr<HybridObject> {
+        static DefaultConstructableObject<JHybridCameraNitroViewSpec::javaobject> object("com/margelo/nitro/nitrolibrary/HybridCameraNitroView");
         auto instance = object.create();
         return instance->cthis()->shared();
       }

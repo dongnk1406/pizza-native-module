@@ -68,7 +68,8 @@
     "setimmediate": "^1.0.5",
     "react-native-turbo-library": "file:./modules/turbo-library",
     "react-native-nitro-modules": "0.29.8",
-    "react-native-nitro-library": "file:./modules/nitro-library"
+    "react-native-nitro-library": "file:./modules/nitro-library",
+    "react-native-camera-nitro-view": "file:./modules/camera-nitro-view"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",

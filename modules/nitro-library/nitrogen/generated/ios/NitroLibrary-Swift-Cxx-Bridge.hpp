@@ -8,14 +8,19 @@
 #pragma once
 
 // Forward declarations of C++ defined types
+// Forward declaration of `HybridCameraNitroViewSpec` to properly resolve imports.
+namespace margelo::nitro::nitrolibrary { class HybridCameraNitroViewSpec; }
 // Forward declaration of `HybridNitroLibrarySpec` to properly resolve imports.
 namespace margelo::nitro::nitrolibrary { class HybridNitroLibrarySpec; }
 
 // Forward declarations of Swift defined types
+// Forward declaration of `HybridCameraNitroViewSpec_cxx` to properly resolve imports.
+namespace NitroLibrary { class HybridCameraNitroViewSpec_cxx; }
 // Forward declaration of `HybridNitroLibrarySpec_cxx` to properly resolve imports.
 namespace NitroLibrary { class HybridNitroLibrarySpec_cxx; }
 
 // Include C++ defined types
+#include "HybridCameraNitroViewSpec.hpp"
 #include "HybridNitroLibrarySpec.hpp"
 #include <NitroModules/FastVectorCopy.hpp>
 #include <NitroModules/Promise.hpp>
@@ -34,6 +39,18 @@ namespace NitroLibrary { class HybridNitroLibrarySpec_cxx; }
  */
 namespace margelo::nitro::nitrolibrary::bridge::swift {
 
+  // pragma MARK: std::shared_ptr<HybridCameraNitroViewSpec>
+  /**
+   * Specialized version of `std::shared_ptr<HybridCameraNitroViewSpec>`.
+   */
+  using std__shared_ptr_HybridCameraNitroViewSpec_ = std::shared_ptr<HybridCameraNitroViewSpec>;
+  std::shared_ptr<HybridCameraNitroViewSpec> create_std__shared_ptr_HybridCameraNitroViewSpec_(void* NON_NULL swiftUnsafePointer) noexcept;
+  void* NON_NULL get_std__shared_ptr_HybridCameraNitroViewSpec_(std__shared_ptr_HybridCameraNitroViewSpec_ cppType);
+  
+  // pragma MARK: std::weak_ptr<HybridCameraNitroViewSpec>
+  using std__weak_ptr_HybridCameraNitroViewSpec_ = std::weak_ptr<HybridCameraNitroViewSpec>;
+  inline std__weak_ptr_HybridCameraNitroViewSpec_ weakify_std__shared_ptr_HybridCameraNitroViewSpec_(const std::shared_ptr<HybridCameraNitroViewSpec>& strong) noexcept { return strong; }
+  
   // pragma MARK: std::shared_ptr<Promise<std::string>>
   /**
    * Specialized version of `std::shared_ptr<Promise<std::string>>`.

@@ -8,11 +8,28 @@
 #include "NitroLibrary-Swift-Cxx-Bridge.hpp"
 
 // Include C++ implementation defined types
+#include "HybridCameraNitroViewSpecSwift.hpp"
 #include "HybridNitroLibrarySpecSwift.hpp"
 #include "NitroLibrary-Swift-Cxx-Umbrella.hpp"
 
 namespace margelo::nitro::nitrolibrary::bridge::swift {
 
+  // pragma MARK: std::shared_ptr<HybridCameraNitroViewSpec>
+  std::shared_ptr<HybridCameraNitroViewSpec> create_std__shared_ptr_HybridCameraNitroViewSpec_(void* NON_NULL swiftUnsafePointer) noexcept {
+    NitroLibrary::HybridCameraNitroViewSpec_cxx swiftPart = NitroLibrary::HybridCameraNitroViewSpec_cxx::fromUnsafe(swiftUnsafePointer);
+    return std::make_shared<margelo::nitro::nitrolibrary::HybridCameraNitroViewSpecSwift>(swiftPart);
+  }
+  void* NON_NULL get_std__shared_ptr_HybridCameraNitroViewSpec_(std__shared_ptr_HybridCameraNitroViewSpec_ cppType) {
+    std::shared_ptr<margelo::nitro::nitrolibrary::HybridCameraNitroViewSpecSwift> swiftWrapper = std::dynamic_pointer_cast<margelo::nitro::nitrolibrary::HybridCameraNitroViewSpecSwift>(cppType);
+    #ifdef NITRO_DEBUG
+    if (swiftWrapper == nullptr) [[unlikely]] {
+      throw std::runtime_error("Class \"HybridCameraNitroViewSpec\" is not implemented in Swift!");
+    }
+    #endif
+    NitroLibrary::HybridCameraNitroViewSpec_cxx& swiftPart = swiftWrapper->getSwiftPart();
+    return swiftPart.toUnsafe();
+  }
+  
   // pragma MARK: std::function<void(const std::string& /* result */)>
   Func_void_std__string create_Func_void_std__string(void* NON_NULL swiftClosureWrapper) noexcept {
     auto swiftClosure = NitroLibrary::Func_void_std__string::fromUnsafe(swiftClosureWrapper);

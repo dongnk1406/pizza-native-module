@@ -11,6 +11,10 @@
     "NitroLibrary": {
       "swift": "NitroLibrary",
       "kotlin": "NitroLibrary"
+    },
+    "CameraNitroView": {
+      "swift": "HybridCameraNitroView",
+      "kotlin": "HybridCameraNitroView"
     }
   },
   "ignorePaths": ["node_modules"]

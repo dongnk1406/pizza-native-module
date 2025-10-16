@@ -33,8 +33,12 @@ target_sources(
   # Autolinking Setup
   ../nitrogen/generated/android/nitrolibraryOnLoad.cpp
   # Shared Nitrogen C++ sources
+  ../nitrogen/generated/shared/c++/HybridCameraNitroViewSpec.cpp
+  ../nitrogen/generated/shared/c++/views/HybridCameraNitroViewComponent.cpp
   ../nitrogen/generated/shared/c++/HybridNitroLibrarySpec.cpp
   # Android-specific Nitrogen C++ sources
+  ../nitrogen/generated/android/c++/JHybridCameraNitroViewSpec.cpp
+  ../nitrogen/generated/android/c++/views/JHybridCameraNitroViewStateUpdater.cpp
   ../nitrogen/generated/android/c++/JHybridNitroLibrarySpec.cpp
 )
 
