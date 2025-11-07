@@ -25,16 +25,6 @@ namespace margelo::nitro::nitrolibrary::views {
                                                          const HybridCameraNitroViewProps& sourceProps,
                                                          const react::RawProps& rawProps):
     react::ViewProps(context, sourceProps, rawProps, filterObjectKeys),
-    color([&]() -> CachedProp<std::string> {
-      try {
-        const react::RawValue* rawValue = rawProps.at("color", nullptr, nullptr);
-        if (rawValue == nullptr) return sourceProps.color;
-        const auto& [runtime, value] = (std::pair<jsi::Runtime*, jsi::Value>)*rawValue;
-        return CachedProp<std::string>::fromRawValue(*runtime, value, sourceProps.color);
-      } catch (const std::exception& exc) {
-        throw std::runtime_error(std::string("CameraNitroView.color: ") + exc.what());
-      }
-    }()),
     hybridRef([&]() -> CachedProp<std::optional<std::function<void(const std::shared_ptr<HybridCameraNitroViewSpec>& /* ref */)>>> {
       try {
         const react::RawValue* rawValue = rawProps.at("hybridRef", nullptr, nullptr);
@@ -48,12 +38,10 @@ namespace margelo::nitro::nitrolibrary::views {
 
   HybridCameraNitroViewProps::HybridCameraNitroViewProps(const HybridCameraNitroViewProps& other):
     react::ViewProps(),
-    color(other.color),
     hybridRef(other.hybridRef) { }
 
   bool HybridCameraNitroViewProps::filterObjectKeys(const std::string& propName) {
     switch (hashString(propName)) {
-      case hashString("color"): return true;
       case hashString("hybridRef"): return true;
       default: return false;
     }

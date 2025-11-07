@@ -106,16 +106,7 @@ open class HybridCameraNitroViewSpec_cxx {
   }
 
   // Properties
-  public final var color: std.string {
-    @inline(__always)
-    get {
-      return std.string(self.__implementation.color)
-    }
-    @inline(__always)
-    set {
-      self.__implementation.color = String(newValue)
-    }
-  }
+  
 
   // Methods
   public final func getView() -> UnsafeMutableRawPointer {

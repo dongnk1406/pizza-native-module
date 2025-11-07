@@ -36,10 +36,7 @@ void JHybridCameraNitroViewStateUpdater::updateViewProps(jni::alias_ref<jni::JCl
     throw std::runtime_error("HybridCameraNitroViewState's data doesn't contain any props!");
   }
   const HybridCameraNitroViewProps& props = maybeProps.value();
-  if (props.color.isDirty) {
-    view->setColor(props.color.value);
-    // TODO: Set isDirty = false
-  }
+  
 
   // Update hybridRef if it changed
   if (props.hybridRef.isDirty) {

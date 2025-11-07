@@ -11,7 +11,7 @@ import NitroModules
 /// See ``HybridCameraNitroViewSpec``
 public protocol HybridCameraNitroViewSpec_protocol: HybridObject, HybridView {
   // Properties
-  var color: String { get set }
+  
 
   // Methods
   

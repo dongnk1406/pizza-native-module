@@ -14,7 +14,7 @@ namespace NitroLibrary { class HybridCameraNitroViewSpec_cxx; }
 
 
 
-#include <string>
+
 
 #include "NitroLibrary-Swift-Cxx-Umbrella.hpp"
 
@@ -53,13 +53,7 @@ namespace margelo::nitro::nitrolibrary {
 
   public:
     // Properties
-    inline std::string getColor() noexcept override {
-      auto __result = _swiftPart.getColor();
-      return __result;
-    }
-    inline void setColor(const std::string& color) noexcept override {
-      _swiftPart.setColor(color);
-    }
+    
 
   public:
     // Methods

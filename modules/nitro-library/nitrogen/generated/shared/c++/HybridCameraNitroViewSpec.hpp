@@ -15,7 +15,7 @@
 
 
 
-#include <string>
+
 
 namespace margelo::nitro::nitrolibrary {
 
@@ -44,8 +44,7 @@ namespace margelo::nitro::nitrolibrary {
 
     public:
       // Properties
-      virtual std::string getColor() = 0;
-      virtual void setColor(const std::string& color) = 0;
+      
 
     public:
       // Methods

@@ -98,6 +98,8 @@ export const DemoShowroomScreen: FC<DemoTabScreenProps<"DemoShowroom">> = (_prop
             })
         }}
       />
+      <CameraNitroView style={styles.nitroView} />
+
       {images && (
         <FlatList
           data={images}
@@ -108,8 +110,6 @@ export const DemoShowroomScreen: FC<DemoTabScreenProps<"DemoShowroom">> = (_prop
           contentContainerStyle={styles.imageView}
         />
       )}
-
-      <CameraNitroView color="#eba7a2" style={styles.nitroView} />
     </Screen>
   )
 }
@@ -119,11 +119,10 @@ const styles = StyleSheet.create({
   image: { borderRadius: 4, height: 80, width: 80 },
   imageView: {
     gap: 16,
+    marginTop: 320,
     padding: 16,
   },
   nitroView: {
-    height: 100,
     marginTop: 20,
-    width: 100,
   },
 })

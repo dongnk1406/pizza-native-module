@@ -71,11 +71,7 @@ using namespace margelo::nitro::nitrolibrary::views;
   // 2. Update each prop individually
   swiftPart.beforeUpdate();
 
-  // color: string
-  if (newViewProps.color.isDirty) {
-    swiftPart.setColor(newViewProps.color.value);
-    newViewProps.color.isDirty = false;
-  }
+  
 
   swiftPart.afterUpdate();
 

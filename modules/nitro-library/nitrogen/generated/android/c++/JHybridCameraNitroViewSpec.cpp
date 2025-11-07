@@ -9,7 +9,7 @@
 
 
 
-#include <string>
+
 
 namespace margelo::nitro::nitrolibrary {
 
@@ -34,15 +34,7 @@ namespace margelo::nitro::nitrolibrary {
   }
 
   // Properties
-  std::string JHybridCameraNitroViewSpec::getColor() {
-    static const auto method = javaClassStatic()->getMethod<jni::local_ref<jni::JString>()>("getColor");
-    auto __result = method(_javaPart);
-    return __result->toStdString();
-  }
-  void JHybridCameraNitroViewSpec::setColor(const std::string& color) {
-    static const auto method = javaClassStatic()->getMethod<void(jni::alias_ref<jni::JString> /* color */)>("setColor");
-    method(_javaPart, jni::make_jstring(color));
-  }
+  
 
   // Methods
   

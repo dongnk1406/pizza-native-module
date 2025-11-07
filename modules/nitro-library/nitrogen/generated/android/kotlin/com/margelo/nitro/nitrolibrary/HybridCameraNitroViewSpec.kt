@@ -38,11 +38,7 @@ abstract class HybridCameraNitroViewSpec: HybridView() {
   }
 
   // Properties
-  @get:DoNotStrip
-  @get:Keep
-  @set:DoNotStrip
-  @set:Keep
-  abstract var color: String
+  
 
   // Methods
   

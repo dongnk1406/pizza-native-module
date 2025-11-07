@@ -1,4 +1,5 @@
-import { Image, ImageProps, ImageStyle, StyleProp, TextStyle, View, ViewStyle } from "react-native"
+import { Image, ImageProps, ImageStyle, StyleProp, TextStyle, ViewStyle } from "react-native"
+import Animated, { FadeIn } from "react-native-reanimated"
 
 import { translate } from "@/i18n/translate"
 import { useAppTheme } from "@/theme/context"
@@ -191,7 +192,7 @@ export function EmptyState(props: EmptyStateProps) {
   ]
 
   return (
-    <View style={$containerStyles}>
+    <Animated.View style={$containerStyles} entering={FadeIn}>
       {isImagePresent && (
         <Image
           source={imageSource}
@@ -233,7 +234,7 @@ export function EmptyState(props: EmptyStateProps) {
           style={$buttonStyles}
         />
       )}
-    </View>
+    </Animated.View>
   )
 }
 

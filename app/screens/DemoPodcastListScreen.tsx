@@ -2,7 +2,6 @@ import { ComponentType, FC, useCallback, useEffect, useMemo, useState } from "re
 import {
   AccessibilityProps,
   ActivityIndicator,
-  FlatList,
   Image,
   ImageSourcePropType,
   ImageStyle,
@@ -15,6 +14,7 @@ import {
 import Animated, {
   Extrapolation,
   interpolate,
+  LinearTransition,
   useAnimatedStyle,
   useSharedValue,
   withSpring,
@@ -80,13 +80,14 @@ export const DemoPodcastListScreen: FC<DemoTabScreenProps<"DemoPodcastList">> = 
 
   return (
     <Screen preset="fixed" safeAreaEdges={["top"]} contentContainerStyle={$styles.flex1}>
-      <FlatList<EpisodeItem>
+      <Animated.FlatList<EpisodeItem>
         contentContainerStyle={themed([$styles.container, $listContentContainer])}
         data={episodesForList}
         extraData={totalEpisodes + totalFavorites}
         refreshing={refreshing}
         onRefresh={manualRefresh}
         keyExtractor={(item) => item.guid}
+        itemLayoutAnimation={LinearTransition}
         ListEmptyComponent={
           isLoading ? (
             <ActivityIndicator />

@@ -1,28 +1,45 @@
-class HybridCameraNitroView : HybridCameraNitroViewSpec {
+import NitroModules
+import UIKit
 
-  // UIView
-  var view: UIView = UIView()
+@objcMembers
+class HybridCameraNitroView: HybridCameraNitroViewSpec {
+    var view: UIView
 
-  // props
-  var color: String = "#000" {
-    didSet {
-      view.backgroundColor = hexStringToUIColor(hexColor: color)
+    private let datePicker: UIDatePicker = {
+        let picker = UIDatePicker()
+        picker.datePickerMode = .date
+        picker.preferredDatePickerStyle = .inline
+        picker.translatesAutoresizingMaskIntoConstraints = false
+        return picker
+    }()
+
+    override init() {
+        let container = UIView()
+        container.translatesAutoresizingMaskIntoConstraints = false
+
+        container.addSubview(datePicker)
+
+        NSLayoutConstraint.activate([
+            datePicker.topAnchor.constraint(equalTo: container.topAnchor),
+            datePicker.leadingAnchor.constraint(
+                equalTo: container.leadingAnchor),
+            datePicker.trailingAnchor.constraint(
+                equalTo: container.trailingAnchor),
+            datePicker.bottomAnchor.constraint(equalTo: container.bottomAnchor),
+        ])
+
+        self.view = container
+
+        super.init()
+
+        datePicker.addTarget(
+            self, action: #selector(dateChanged(_:)), for: .valueChanged)
     }
-  }
-  
-  func hexStringToUIColor(hexColor: String) -> UIColor {
-    let stringScanner = Scanner(string: hexColor)
 
-    if(hexColor.hasPrefix("#")) {
-      stringScanner.scanLocation = 1
+    // Handle date selection
+    @objc func dateChanged(_ sender: UIDatePicker) {
+        let selectedDate = sender.date
+        print("Selected date: \(selectedDate)")
+        // You can send this date to JS or trigger other logic here
     }
-    var color: UInt32 = 0
-    stringScanner.scanHexInt32(&color)
-
-    let r = CGFloat(Int(color >> 16) & 0x000000FF)
-    let g = CGFloat(Int(color >> 8) & 0x000000FF)
-    let b = CGFloat(Int(color) & 0x000000FF)
-
-    return UIColor(red: r / 255.0, green: g / 255.0, blue: b / 255.0, alpha: 1)
-  }  
 }

@@ -14,8 +14,7 @@ namespace margelo::nitro::nitrolibrary {
     HybridObject::loadHybridMethods();
     // load custom methods/properties
     registerHybrids(this, [](Prototype& prototype) {
-      prototype.registerHybridGetter("color", &HybridCameraNitroViewSpec::getColor);
-      prototype.registerHybridSetter("color", &HybridCameraNitroViewSpec::setColor);
+      
     });
   }
 

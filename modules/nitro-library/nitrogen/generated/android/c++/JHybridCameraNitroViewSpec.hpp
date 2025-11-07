@@ -49,8 +49,7 @@ namespace margelo::nitro::nitrolibrary {
 
   public:
     // Properties
-    std::string getColor() override;
-    void setColor(const std::string& color) override;
+    
 
   public:
     // Methods

@@ -16,7 +16,6 @@
 #include <react/renderer/components/view/ConcreteViewShadowNode.h>
 #include <react/renderer/components/view/ViewProps.h>
 
-#include <string>
 #include <memory>
 #include "HybridCameraNitroViewSpec.hpp"
 #include <functional>
@@ -43,7 +42,6 @@ namespace margelo::nitro::nitrolibrary::views {
                                const react::RawProps& rawProps);
 
   public:
-    CachedProp<std::string> color;
     CachedProp<std::optional<std::function<void(const std::shared_ptr<HybridCameraNitroViewSpec>& /* ref */)>>> hybridRef;
 
   private:
